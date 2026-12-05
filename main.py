@@ -1,88 +1,69 @@
+#!/usr/bin/env python3
+"""program/v1 — write a single validated line to entry.txt and stdout."""
+
 import os
 import sys
-import tempfile
-import unicodedata
+from pathlib import Path
 
-TEXT = "Past me, don't click long: you're not trading BTC, you're trying to win back the $180 you lost at lunch, and this 20x 'quick scalp' is how $180 becomes $2,400 gone by 3 a.m.; go eat dinner instead."
+LINE = (
+    "Past me, don't click long: you're not trading BTC, you're trying to "
+    "win back the $180 you lost at lunch, and this 20x 'quick scalp' is how "
+    "$180 becomes $2,400 gone by 3 a.m.; go eat dinner instead."
+)
 
 
-def validate(text):
-    """Return the UTF-8 bytes for text, or raise ValueError with a reason."""
-    if not isinstance(text, str):
-        raise ValueError("text must be a string")
-    try:
-        encoded = text.encode("utf-8")
-    except UnicodeEncodeError as exc:
-        raise ValueError(f"text is not encodable as UTF-8: {exc}") from exc
-    if encoded.decode("utf-8") != text:
-        raise ValueError("text does not round-trip through UTF-8")
-    if not 1 <= len(text) <= 280:
-        raise ValueError("text must be between 1 and 280 characters")
+def validate(text: str) -> None:
     if "\n" in text or "\r" in text:
-        raise ValueError("text must contain zero newline characters")
+        raise ValueError("line must contain zero newlines")
+    if not (1 <= len(text) <= 280):
+        raise ValueError(f"line length {len(text)} outside 1-280")
     if text != text.strip():
-        raise ValueError("text must not have leading or trailing whitespace")
-    for char in text:
-        if unicodedata.category(char) == "Cc" or ord(char) == 0x7F:
-            raise ValueError(
-                f"text must not contain control characters (found U+{ord(char):04X})"
-            )
-    return encoded
+        raise ValueError("line must not have leading or trailing whitespace")
+    for ch in text:
+        code = ord(ch)
+        if code < 0x20 or code == 0x7F:
+            raise ValueError(f"control character U+{code:04X} not allowed")
+    encoded = text.encode("utf-8")
+    if encoded.decode("utf-8") != text:
+        raise ValueError("UTF-8 round-trip failed")
 
 
-def write_atomically(output_path, data):
-    """Write data via a temp file in the same directory, then replace."""
-    output_dir = os.path.dirname(output_path) or "."
-    fd, tmp_path = tempfile.mkstemp(
-        dir=output_dir, prefix=".entry-", suffix=".tmp"
-    )
+def main() -> int:
+    import hashlib
+    import tempfile
+
+    validate(LINE)
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    data = LINE.encode("utf-8")
+    target = out_dir / "entry.txt"
+    fd, tmp_name = tempfile.mkstemp(dir=str(out_dir), prefix=".entry-", suffix=".tmp")
     try:
-        with os.fdopen(fd, "wb") as f:
-            f.write(data)
-            f.flush()
-            os.fsync(f.fileno())
-        os.replace(tmp_path, output_path)
+        with os.fdopen(fd, "wb") as fh:
+            fh.write(data)
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.replace(tmp_name, target)
     except BaseException:
         try:
-            os.unlink(tmp_path)
-        except FileNotFoundError:
+            os.unlink(tmp_name)
+        except OSError:
             pass
         raise
-
-
-def verify_readback(output_path, expected):
-    """Re-read the written file and confirm it matches the expected bytes."""
-    with open(output_path, "rb") as f:
-        actual = f.read()
-    if actual != expected:
-        raise ValueError("read-back verification failed: file contents differ")
-    if b"\n" in actual or b"\r" in actual:
-        raise ValueError("read-back verification failed: newline found in file")
-    if actual.decode("utf-8") != TEXT:
-        raise ValueError("read-back verification failed: decoded text differs")
-
-
-def main():
-    try:
-        data = validate(TEXT)
-    except ValueError as exc:
-        print(f"error: {exc}", file=sys.stderr)
-        return 1
-
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    output_path = os.path.join(output_dir, "entry.txt")
-
-    try:
-        os.makedirs(output_dir, exist_ok=True)
-        write_atomically(output_path, data)
-        verify_readback(output_path, data)
-    except (OSError, ValueError) as exc:
-        print(f"error: {exc}", file=sys.stderr)
-        return 1
-
-    print(TEXT)
+    read_back = target.read_bytes()
+    if read_back != data:
+        raise ValueError("read-back verification failed: bytes differ")
+    if hashlib.sha256(read_back).hexdigest() != hashlib.sha256(data).hexdigest():
+        raise ValueError("read-back verification failed: sha256 differs")
+    validate(read_back.decode("utf-8"))
+    sys.stdout.write(LINE)
+    sys.stdout.flush()
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        raise SystemExit(main())
+    except (ValueError, OSError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        raise SystemExit(1)
