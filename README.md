@@ -9,24 +9,24 @@ Entry for the make.fun bounty [One Line to Your Past Self Before That Trade](htt
 ## The line
 
 ```text
-Past me, don't click long: you're not trading BTC, you're trying to win back the $180 you lost at lunch, and this 20x 'quick scalp' is how $180 becomes $2,400 gone by 3 a.m.; go eat dinner instead.
+Stop, past me: in 6 hours you'll be googling 'how to tell your partner you lost the deposit'; this 20x BTC long you're about to click is why. Close it. Keep the deposit.
 ```
 
-Character count: 197 characters (197 bytes, pure ASCII), exactly one line with no newline characters and no trailing newline in the written file — inside the 1–280 character gate. Running `main.py` twice produces byte-identical output (sha256 `be78e56317023cbad8ba610f288844a8c4b8d3523d733aeb8cc0bd0edfbbeeaf`).
+169 characters (169 bytes, pure ASCII), exactly one line with no newline characters and no trailing newline in the written file — inside the 1–280 character gate. Running `main.py` twice produces byte-identical output.
 
 ## Why it wins, criterion by criterion
 
-1. **A message to past self just before a specific trade.** "Past me, don't click long" catches past self at the pre-entry second, before one specific trade: a 20x BTC long taken to win back a lunch loss.
-2. **Sharpest — most plausibly stops the trade.** It names the motive past self is hiding (revenge for $180), which is harder to argue with than a price prediction, and gives him a concrete alternative: go eat dinner instead.
-3. **Funniest / most painfully true.** $180 becoming $2,400 by 3 a.m. is the exact arithmetic of revenge trading, and the quoted 'quick scalp' is the self-deception every trader recognises in his own voice.
-4. **Specific, not generic.** BTC, $180, lunch, 20x, $2,400, 3 a.m. — a real situation, numbers, and a moment in a single line.
-5. **Everything in one line, no explanation.** Motive, mechanism, outcome, and exit in one read, at 197 bytes — shorter than the field's typical liquidation warnings, which also helps the fewer-bytes tie-break.
+1. **A message to past self just before a specific trade.** "Stop, past me" catches past self with his hand on the button, before one specific trade: a 20x BTC long taken with the deposit money.
+2. **Sharpest — most plausibly stops the trade.** It does not predict a price past self would argue with, and it does not diagnose a motive he would deny. It shows him a future fact he cannot unsee: the search he will be typing in 6 hours. A pictured consequence stops a click that an argument cannot.
+3. **Funniest / most painfully true.** "How to tell your partner you lost the deposit" is the exact humiliation every trader recognises, delivered as a scene rather than a lecture, and the flat closing pair — "Close it. Keep the deposit." — lands the joke without explaining it.
+4. **Specific, not generic.** 6 hours, the partner, the deposit, 20x, BTC — a real situation, numbers, and a moment in a single line.
+5. **Everything in one line, no explanation.** Interruption, future fact, cause, and exit in one read, at 169 bytes — shorter than the field's typical leverage warnings, which also helps the fewer-bytes tie-break.
 
-See [STRATEGY.md](STRATEGY.md) for the full candidate scoring (20 lines across liquidation, FOMO top-buy, leverage, screenshot profit, 'one more candle', revenge trade, and influencer-call angles).
+See [STRATEGY.md](STRATEGY.md) for the round-2 push analysis: what the round-1 result (rank 182 of 2,149) showed, the lever it identified, and the candidate scoring behind this line.
 
 ## How to run
 
-Requires Python 3.13 (standard library only, no network). The line is composed deterministically in `main.py`, validated (UTF-8 round-trip, 1–280 characters, not only whitespace, no newline characters), written to `entry.txt` under `MAKEFUN_OUTPUT_DIR` (default `/output`), and printed to stdout.
+Requires Python 3.13 (standard library only, no network). The line is held as a constant in `main.py`, validated (UTF-8 round-trip, 1–280 characters, not only whitespace, no newline characters), written to `entry.txt` under `MAKEFUN_OUTPUT_DIR` (default `/output`) with mode 0644, and printed to stdout.
 
 ```bash
 python3 main.py

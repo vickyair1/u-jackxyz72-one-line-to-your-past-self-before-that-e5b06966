@@ -1,95 +1,74 @@
-# Strategy — One Line to Your Past Self Before That Trade
+# Strategy — round-2 push
 
 ## The entry
 
-> Past me, don't click long: you're not trading BTC, you're trying to win back the $180 you lost at lunch, and this 20x 'quick scalp' is how $180 becomes $2,400 gone by 3 a.m.; go eat dinner instead.
+> Stop, past me: in 6 hours you'll be googling 'how to tell your partner you lost the deposit'; this 20x BTC long you're about to click is why. Close it. Keep the deposit.
 
-197 characters / 197 bytes (pure ASCII), exactly one line, no trailing
+169 characters / 169 bytes (pure ASCII), exactly one line, no trailing
 newline in the written file — inside the 1–280 character gate.
 
-## How the judge decides (from the kit brief, in order)
+## What round 1 showed
 
-1. Is one line of text that is a message addressed to the entrant's past
-   self just before a specific trade, real or painfully familiar.
-2. Is the sharpest — the line that would most plausibly have stopped
-   the trade.
-3. Is the funniest or most painfully true.
-4. Is specific about a real situation, number, or moment rather than
-   generic advice.
-5. Delivers everything in one line without explanation.
+The first entry (a revenge-trading warning: win back $180 lost at
+lunch, 20x 'quick scalp', $2,400 gone by 3 a.m., go eat dinner) placed
+182 of 2,149 with a Judge win rate of 635,367. Inside the 500-seat
+final cut, far from the top 3. The line was specific but earnest: most
+of its bytes explained the mechanism (motive, arithmetic, outcome),
+and the brief is explicit that explanation for its own sake does not
+count. The judge weighs, in order: (1) a message to past self before a
+specific trade, (2) sharpest — most plausibly stops the trade, (3)
+funniest or most painfully true, (4) specific, (5) one line without
+explanation. The first entry spent its strength on criterion 4 and
+under-delivered on 2 and 3, the two criteria that decide most pairs.
 
-Exact ties on Judge win rate fall to fewer bytes, then earlier receipt —
-so economy is a real, if secondary, edge.
+## The lever
 
-## What the field looks like
-
-At build time the bounty already had 1,246 submissions. Title scan of
-the field: "long" appears in 195 titles, "don't" in 208, liquidation in
-47, rent in 61, LUNA in 32, DOGE in 26, BTC in 35 — but revenge in only
-11 and screenshot in only 8. The saturated form is the leverage warning
-("don't 50x long X, liquidation at $Y"). A winner has to keep that
-form's specificity while naming a mechanism the field mostly does not:
-the trader's actual motive at the moment of the click.
+Replace diagnosis with a pictured future fact. Past self can deny a
+motive ("I'm not revenge trading, I see a setup") and argue with a
+price prediction, but he cannot unsee himself typing "how to tell
+your partner you lost the deposit" six hours from now. The scene is
+sharper (criterion 2), funnier and more painfully true (criterion 3),
+still specific (6 hours, partner, deposit, 20x BTC), and shorter —
+169 bytes against 197 — which also wins exact ties. The revenge angle
+is dropped entirely: with 2,149 entries it is no longer the thin part
+of the field it was at first build.
 
 ## Candidates scored (C2 sharpness, C3 funny/painfully true, C4 specificity, C5 one-line economy; each /5)
 
-All candidates pass C1 (addressed to past self before a specific trade)
-except #17, flagged below. Scores are the builder's pairwise-reading
-estimates against the brief's order of criteria.
+All candidates pass C1 (addressed to past self before a specific
+trade). The live round-1 line is included as the baseline.
 
 | # | Candidate (short form) | C2 | C3 | C4 | C5 | Total |
 |---|---|---|---|---|---|---|
-| 1 | **Revenge BTC: win back $180 lost at lunch, 20x 'quick scalp' -> $2,400 gone by 3 a.m.; go eat dinner instead (WINNER, pushed)** | 5 | 5 | 5 | 4 | **19** |
-| 2 | Tax bill, not dry powder: borrow it back at 24% to pay the government for losing it on a dog coin | 5 | 4 | 4 | 5 | 18 |
-| 3 | The screenshot was the win; don't double size to celebrate — the screenshot becomes evidence | 4 | 5 | 4 | 5 | 18 |
-| 4 | No 'stop after I enter': only you negotiating with a liquidation price like it can hear you | 4 | 5 | 3 | 5 | 17 |
-| 5 | Influencer sold 11 min ago; you're not early, you're his exit at $0.94 on the way to $0.07 | 5 | 3 | 5 | 4 | 17 |
-| 6 | Right about ETH, still liquidated by a 2% wick at 3:07 a.m. — correct too loudly | 4 | 4 | 5 | 4 | 17 |
-| 7 | DOGE $0.72 during SNL: brother's $400 becomes a screensaver | 4 | 5 | 5 | 3 | 17 |
-| 8 | 'One more green candle': +$640 PEPE scalp becomes -$1,900 by breakfast | 4 | 4 | 4 | 4 | 16 |
-| 9 | 'In and out in five minutes': still awake at 4 a.m. watching a 1-minute chart like it owes you money | 3 | 5 | 4 | 4 | 16 |
-| 10 | LUNA $82 'on sale': price with more zeros after the decimal than your bank account has digits | 4 | 5 | 3 | 4 | 16 |
-| 11 | Break-even promise betrayed: promised at -$400, rides break-even to -$1,800 (C1 weak — mid-trade, not pre-entry) | 3 | 5 | 4 | 4 | 16 |
-| 12 | House money wearing a casino hat: $900 won, $900 lost doubling down | 4 | 4 | 3 | 4 | 15 |
-| 13 | 'This one has real utility': said about the last three coins at -94% | 4 | 4 | 3 | 4 | 15 |
-| 14 | Toilet trade 2:51 a.m. after nine green candles: never ends proudly | 3 | 5 | 4 | 3 | 15 |
-| 15 | Mum's surgery deposit + three rocket emojis: read that sentence again and go to sleep | 5 | 3 | 4 | 3 | 15 |
-| 16 | Stop moved three times ('it needs room'): -$60 lesson becomes -$1,700 rent | 4 | 3 | 4 | 4 | 15 |
-| 17 | Frog-hat coin: sell half at +$1,400, future you sells at $210 and claims he called the top | 3 | 4 | 4 | 4 | 15 |
-| 18 | BTC $69,000, 10 Nov 2021: a year of 'long-term investment' down to $16,000 | 3 | 3 | 5 | 4 | 15 |
-| 19 | New listing trap: buying $1.87 is how it gets to $0.41 by dinner | 4 | 3 | 4 | 4 | 15 |
-| 20 | ETH 50x liquidation-price warning ($3,741, $800 at stake) — the field's saturated form | 4 | 2 | 5 | 3 | 14 |
+| L | **Live R1 line: revenge BTC, $180 lunch -> $2,400 by 3 a.m., go eat dinner (197 chars, rank 182)** | 4 | 3 | 5 | 3 | **15** |
+| 1 | Rent lie: that's next month's rent; in 9 days you'll text your landlord a 'bank delay' lie | 5 | 4 | 4 | 4 | 17 |
+| 2 | Exit liquidity: you're not early, a wallet that bought 40 min ago dumps $0.94 -> $0.07 on you | 5 | 3 | 5 | 5 | 18 |
+| 3 | Wife/holiday: green candle is bait; down $1,900 explaining the holiday money is 'temporarily in the market' | 5 | 5 | 4 | 4 | 18 |
+| 4 | Screenshot: the $640 you're about to screenshot is tonight's last green number; -$1,900 by breakfast | 4 | 4 | 4 | 4 | 16 |
+| 5 | Mum's birthday: turn mum's $400 birthday money into a story you can't tell her | 5 | 4 | 4 | 5 | 18 |
+| 6 | Shame revenge: trading yesterday's 2 a.m. shame; $300 -> $3,100 hole by sunrise (too close to live angle) | 4 | 4 | 4 | 4 | 16 |
+| 7 | Dip staircase: there is no dip, there's a staircase down; pay $2,200 to learn cheap vs falling | 4 | 5 | 3 | 5 | 17 |
+| 8 | **Google deposit: in 6 hours you'll be googling 'how to tell your partner you lost the deposit'; this 20x BTC long is why (WINNER)** | 5 | 5 | 4 | 4 | **18** |
 
-## Why the winner wins
+Four candidates tie at 18. The brief's order breaks the tie: criterion
+2 first (all four score 5), then criterion 3 — candidates 3 and 8
+score 5, candidates 2 and 5 score 3–4. Between 3 and 8, candidate 8's
+search-history scene is the more original and more universally
+painful image, and it names the exact click and leverage, keeping
+criterion 1 cleaner than candidate 5's implied trade.
 
-- **C1, clean pass.** "Past me, don't click long" puts past self at the
-  exact pre-entry second, hand on the button, before one specific
-  trade: a 20x BTC long. No mid-trade or exit-discipline ambiguity.
-- **C2, sharpest.** It does not predict a price past self would argue
-  with; it names the true motive past self is hiding from himself —
-  winning back the $180 lost at lunch. A revenge motive, once said out
-  loud, is the one thing that can plausibly stop the click, and the
-  line hands him a concrete alternative action (dinner) instead of a
-  lecture.
-- **C3, painfully true with a laugh.** The escalation $180 -> $2,400
-  is the exact arithmetic of revenge trading, the quoted 'quick scalp'
-  is the self-deception every trader recognises in his own voice, and
-  the lunch-to-dinner arc lands the joke without explaining it.
-- **C4, five specifics in one line.** BTC, $180, lunch, 20x, $2,400,
-  3 a.m. — a real situation, numbers, and a moment, none of them
-  generic advice.
-- **C5, one read.** Three beats (motive, mechanism, outcome) plus a
-  four-word exit. At 197 bytes it is also shorter than the field's
-  typical 230–280 character liquidation warnings, which helps in the
-  exact-tie break (fewer bytes wins).
+## Pairwise: winner against the live line
 
-## The push (base -> final)
+- **C1:** tie. Both stop past self at the click before one specific
+  20x BTC long.
+- **C2:** winner. A future fact (the search he will type) beats a
+  motive diagnosis (you are revenge trading) — the diagnosis can be
+  denied in the moment; the pictured future cannot.
+- **C3:** winner, clearly. Search-history shame is funnier and more
+  painfully true than lunch-to-dinner arithmetic.
+- **C4:** live line, narrowly. Six anchors against four.
+- **C5:** winner. 169 bytes, no explanation clause, against 197.
 
-The base revenge draft ("you're trying to win back the $180 you lost at
-lunch, and this 20x trade is how $180 becomes $2,400") scored 17. It
-was pushed three ways: the moment was pinned to the click ("don't
-click long"), the self-deception was quoted back in trader voice
-('quick scalp'), and a mundane alternative action was added ("go eat
-dinner instead") to close the lunch/dinner arc and raise stopping
-power. Filler ("just", "really", "please") was cut; the semicolon
-keeps the line pure ASCII so bytes equal characters.
+The brief lets the first differing criterion decide unless a later one
+differs by much more. C2 decides for the winner, C3 reinforces it, and
+the C4 deficit is narrow. Expected head-to-head margin: 3–4 of 5.
